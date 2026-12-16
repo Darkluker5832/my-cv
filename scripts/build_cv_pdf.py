@@ -85,7 +85,7 @@ for article in timeline.find('article'):
 story.append(PageBreak())
 add('SELECTED PROJECTS','section')
 projects=list(profile.find('article',**{'class':'project'}))
-featured_names={'Customer Setting','Game Aggregator','Mail Station','Data Warehouse','NAP Accounting','External Admin'}
+featured_names={'Customer Setting','Game Aggregator','Mail Station','Data Warehouse','NAP Accounting','External Admin','Freelance HR & Customer Management System','Local Company Knowledge Chatbot'}
 featured=[project for project in projects if next(project.find('h3')).text() in featured_names]
 for project in featured:
     title=next(project.find('h3')).text()
@@ -97,7 +97,7 @@ for project in featured:
     for paragraph in project.find('p'): add(paragraph.text())
     tech=[n.text() for n in project.find('div',**{'class':'small'})]
     if tech: add(tech[-1],'small')
-# Include all six project summaries from the published profile.
+# Include all project summaries from the published profile.
 add('EDUCATION & CERTIFICATIONS','section')
 sections=[n for n in profile.children if isinstance(n,Node) and n.tag=='section']
 education=next(n for n in sections if 'AWS Certified' in n.text())
