@@ -3,7 +3,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 from xml.sax.saxutils import escape
 import re
-from reportlab.platypus import SimpleDocTemplate, Paragraph, PageBreak
+from reportlab.platypus import SimpleDocTemplate, Paragraph, PageBreak, ListFlowable, ListItem
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.colors import HexColor
 from reportlab.lib.pagesizes import A4
@@ -53,6 +53,7 @@ styles={
  'title':ParagraphStyle('title',fontName='CVBold',fontSize=12,leading=16,spaceAfter=6),
  'body':ParagraphStyle('body',fontName='CV',fontSize=9.5,leading=12.5,spaceAfter=4),
  'small':ParagraphStyle('small',fontName='CV',fontSize=9,leading=11.5,spaceAfter=4),
+ 'bullet':ParagraphStyle('bullet',fontName='CV',fontSize=9.5,leading=12.5,spaceAfter=2),
  'section':ParagraphStyle('section',fontName='CVBold',fontSize=12,leading=16,spaceBefore=11,spaceAfter=7,textColor=HexColor('#17644e'),keepWithNext=True),
  'job':ParagraphStyle('job',fontName='CVBold',fontSize=10,leading=14,spaceBefore=5,spaceAfter=4,keepWithNext=True),
 }
@@ -83,18 +84,23 @@ for article in timeline.find('article'):
     add(f'{company} | {title} | {date}','job')
     for paragraph in paragraphs[1:]: add(paragraph.text())
 story.append(PageBreak())
-add('SELECTED PROJECTS','section')
+add('KEY PROJECTS','section')
 projects=list(profile.find('article',**{'class':'project'}))
-featured_names={'Customer Setting','Game Aggregator','Mail Station','Data Warehouse','NAP Accounting','External Admin','Freelance HR & Customer Management System','Local Company Knowledge Chatbot'}
-featured=[project for project in projects if next(project.find('h3')).text() in featured_names]
-for project in featured:
+for project in projects:
     title=next(project.find('h3')).text()
     if title == 'NAP Accounting':
         story.append(PageBreak())
-        add('SELECTED PROJECTS (CONTINUED)','section')
+        add('KEY PROJECTS (CONTINUED)','section')
     role=next(project.find('div',**{'class':'small muted'})).text()
     add(title,'job'); add(role,'small')
-    for paragraph in project.find('p'): add(paragraph.text())
+    content=next(project.find('div'))
+    for child in content.children:
+        if isinstance(child,Node) and child.tag=='p':
+            add(child.text())
+        elif isinstance(child,Node) and child.tag=='ul':
+            items=[ListItem(para(item.text(),'bullet')) for item in child.find('li')]
+            if items:
+                story.append(ListFlowable(items,bulletType='bullet',leftIndent=15,bulletFontName='CV',bulletFontSize=7,spaceAfter=4))
     tech=[n.text() for n in project.find('div',**{'class':'small'})]
     if tech: add(tech[-1],'small')
 # Include all project summaries from the published profile.

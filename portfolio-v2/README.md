@@ -23,7 +23,7 @@ Separate individual implementation from team results and existing platform capab
 
 ## Game Aggregator
 
-Participation: 2024 to January 2025. Full-stack work focused on Vendor integrations, game-event ingestion, and migration of legacy Game Aggregator functionality from .NET Framework 4 to .NET 8. Vendor game code and engines such as Cocos/Unity were outside the migration scope. Around 20 Vendors and nearly 1,000 games describe platform scope in the overview. Individual outcomes: integrated 2 new Vendors with around 50 games, and migrated integrations for 2 existing Vendors from .NET Framework 4 to .NET 8. Vendor integrations are the primary delivery unit; the candidate did not develop the games.
+Participation: 2024 to January 2026. Full-stack work focused on Vendor integrations, game-event ingestion, and migration of legacy Game Aggregator functionality from .NET Framework 4 to .NET 8. Vendor game code and engines such as Cocos/Unity were outside the migration scope. Around 20 Vendors and nearly 1,000 games describe platform scope in the overview. Individual outcomes: integrated 2 new Vendors with around 50 games, and migrated integrations for 2 existing Vendors from .NET Framework 4 to .NET 8. Vendor integrations are the primary delivery unit; the candidate did not develop the games.
 
 Licensees can use the company's paid default Game Portal or build their own. Launch requests pass through Licensee Portal -> Game Aggregator -> Vendor. After launch, Players interact directly with Vendor games. Vendors process events and send results to Aggregator, which records them in SQL DB and forwards them to Licensees for recording/reconciliation. The architecture overview and separate launch/gameplay sequences reflect these different routes.
 
@@ -45,7 +45,7 @@ Data Warehouse separates the web process from queued export services. Applicatio
 
 ## CV and portfolio export
 
-The English CV download points to `output/pdf/Thinh-Truong-CV.pdf`. It is a three-page, single-column resume including all eight selected project summaries. NAP Accounting and External Admin begin on the third page, followed by the freelance and personal AI projects, education, and recognition. The portfolio print button includes all case studies in navigation order and all Mail Station workflows. Ctrl+P defaults to the profile only.
+The English CV download points to `output/pdf/Thinh-Truong-CV.pdf`. It is a single-column resume including all eight key project summaries in reverse-chronological order, with freelance and personal R&D projects first. The portfolio print button includes all case studies in navigation order and all Mail Station workflows. Ctrl+P defaults to the profile only.
 
 After changing profile content, regenerate the PDF from repository root:
 
